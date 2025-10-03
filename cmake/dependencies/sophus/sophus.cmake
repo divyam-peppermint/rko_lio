@@ -12,6 +12,7 @@ set(BUILD_PYTHON_BINDINGS
     CACHE BOOL "Don't build Sophus Python Bindings")
 
 FetchContent_Declare(
-  Sophus URL https://github.com/strasdat/Sophus/archive/refs/tags/1.24.6.tar.gz
-             SYSTEM EXCLUDE_FROM_ALL OVERRIDE_FIND_PACKAGE)
-FetchContent_MakeAvailable(Sophus)
+  sophus SYSTEM URL https://github.com/strasdat/Sophus/archive/refs/tags/1.24.6.tar.gz
+  PATCH_COMMAND patch -p1 < ${CMAKE_CURRENT_LIST_DIR}/sophus.patch
+)
+FetchContent_MakeAvailable(sophus)

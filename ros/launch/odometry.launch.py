@@ -28,6 +28,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
+from ppmt_nav_common import common_utils
 
 # import logging
 # logging.root.setLevel(logging.DEBUG)
@@ -386,6 +387,14 @@ def launch_setup(context, *args, **kwargs):
 
     # Prepare parameters
     config_file = LaunchConfiguration("config_file").perform(context)
+    # If no config file is provided via CLI, use the default one from the package
+    if config_file == "":
+        config_file = (
+            Path(get_package_share_directory("rko_lio"))
+            / "config"
+            / "default.yaml"
+        ).as_posix()
+    
     params_from_file = {} if config_file == "" else yaml_to_dict(config_file)
     cli_params = get_configurable_parameters(configurable_parameters, context=context)
     final_params = merge_and_validate_parameters(
@@ -413,12 +422,14 @@ def launch_setup(context, *args, **kwargs):
             package="rko_lio",
             executable=node_executable,
             parameters=[final_params],
+            namespace=common_utils.get_robot_name(),
             output="screen",
             arguments=[
                 "--ros-args",
                 "--log-level",
                 LaunchConfiguration("log_level"),
             ],
+            remappings=[("/tf", "tf"), ("/tf_static", "tf_static"), ("/rko_lio/odometry", "odom")],
             emulate_tty=True,
         )
     ]

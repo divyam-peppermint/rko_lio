@@ -20,15 +20,9 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-cmake_minimum_required(VERSION 3.28)
+cmake_minimum_required(VERSION 3.22)
 project(rko_lio_core LANGUAGES CXX)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/dependencies.cmake)
-
-find_package(Eigen3 3.4 REQUIRED CONFIG)
-find_package(Sophus REQUIRED CONFIG)
-find_package(TBB REQUIRED CONFIG)
-find_package(Bonxai REQUIRED CONFIG)
-find_package(nlohmann_json REQUIRED CONFIG)
 
 add_subdirectory(rko_lio/core)

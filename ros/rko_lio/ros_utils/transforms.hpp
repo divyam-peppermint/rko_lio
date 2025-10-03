@@ -31,8 +31,8 @@
 #include <rclcpp/logger.hpp>
 #include <rclcpp/logging.hpp>
 #include <sophus/se3.hpp>
-#include <tf2/exceptions.hpp>
-#include <tf2/time.hpp>
+#include <tf2/exceptions.h>
+#include <tf2/time.h>
 #include <tf2_ros/buffer.h>
 
 namespace rko_lio::ros_utils {

@@ -20,23 +20,22 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-add_library(rko_lio.ros_utils STATIC)
+find_package(tf2 REQUIRED)
+
+add_library(rko_lio.ros_utils STATIC
+  point_cloud_read.cpp
+  point_cloud_write.cpp
+  rosbag_utils.cpp
+  ../../rko_lio/ros_utils/point_cloud_read.hpp
+  ../../rko_lio/ros_utils/point_cloud_write.hpp
+  ../../rko_lio/ros_utils/ros_utils.hpp
+  ../../rko_lio/ros_utils/ros_vectors.hpp
+  ../../rko_lio/ros_utils/rosbag_utils.hpp
+  ../../rko_lio/ros_utils/time.hpp
+  ../../rko_lio/ros_utils/transforms.hpp
+)
 add_library(rko_lio::ros_utils ALIAS rko_lio.ros_utils)
-target_sources(
-  rko_lio.ros_utils
-  PRIVATE point_cloud_read.cpp point_cloud_write.cpp rosbag_utils.cpp
-  PUBLIC FILE_SET
-         HEADERS
-         FILES
-         ../../rko_lio/ros_utils/point_cloud_read.hpp
-         ../../rko_lio/ros_utils/point_cloud_write.hpp
-         ../../rko_lio/ros_utils/ros_utils.hpp
-         ../../rko_lio/ros_utils/ros_vectors.hpp
-         ../../rko_lio/ros_utils/rosbag_utils.hpp
-         ../../rko_lio/ros_utils/time.hpp
-         ../../rko_lio/ros_utils/transforms.hpp
-         BASE_DIRS
-         ../..)
+target_include_directories(rko_lio.ros_utils PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../../rko_lio/ros_utils)
 ament_target_dependencies(
   rko_lio.ros_utils
   PUBLIC
@@ -46,5 +45,10 @@ ament_target_dependencies(
   sensor_msgs
   rosbag2_cpp
   rosbag2_storage)
-target_link_libraries(rko_lio.ros_utils PRIVATE Sophus::Sophus Eigen3::Eigen)
+target_link_libraries(rko_lio.ros_utils 
+    PRIVATE 
+        Sophus::Sophus 
+        Eigen3::Eigen
+        ${tf2_ros_LIBRARIES}
+)
 # TODO: add the ros_utils as a library export target to enable reuse

@@ -24,7 +24,7 @@
 // copied and modified from kinematic icp
 #pragma once
 // tf2
-#include <tf2/time.hpp>
+#include <tf2/time.h>
 #include <tf2_ros/static_transform_broadcaster.h>
 #include <tf2_ros/transform_broadcaster.h>
 // ROS

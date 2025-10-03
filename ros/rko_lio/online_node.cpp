@@ -24,6 +24,7 @@
 
 #include "node.hpp"
 #include "rko_lio/core/profiler.hpp"
+#include <rclcpp/qos.hpp>
 
 namespace rko_lio::ros {
 class OnlineNode : public Node {

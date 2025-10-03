@@ -1,15 +1,15 @@
-# base_frame: base
-# imu_topic: /imu
-# imu_frame: <leave empty if tf is well defined>
-# lidar_topic: /lidar
-# lidar_frame: <leave empty if tf is well defined>
-# extrinsic_lidar2base_quat_xyzw_xyz: [qxyzw_xyz as a list, unnecessary if tf is well defined]
-# extrinsic_imu2base_quat_xyzw_xyz: [qxyzw_xyz as a list, unnecessary if tf is well defined]
-odom_topic: /rko_lio/odometry
+base_frame: base_link
+imu_topic: imu/data
+imu_frame: imu_link
+lidar_topic: rslidar/points
+lidar_frame: rslidar
+#extrinsic_lidar2base_quat_xyzw_xyz: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+#extrinsic_imu2base_quat_xyzw_xyz: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, -0.741]
+odom_topic: rko_lio/odometry
 odom_frame: odom
 invert_odom_tf: false
 publish_local_map: true
-map_topic: /rko_lio/local_map
+map_topic: rko_lio/local_map
 published_deskewed_cloud: true
 # lio config
 deskew: true
