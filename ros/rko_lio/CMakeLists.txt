@@ -36,7 +36,9 @@ ament_target_dependencies(
   tf2_ros
   sensor_msgs
   nav_msgs
-  geometry_msgs)
+  geometry_msgs
+  std_srvs
+)
 target_link_libraries(rko_lio.ros PUBLIC rko_lio::ros_utils rko_lio::core
                                          Sophus::Sophus Eigen3::Eigen)
 

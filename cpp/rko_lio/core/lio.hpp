@@ -109,7 +109,8 @@ public:
                                const TimestampVector& timestamps);
 
   void dump_results_to_disk(const std::filesystem::path& results_dir, const std::string& run_name) const;
-
+  void reset();
+  
 private:
   void initialize(const Secondsd lidar_time);
 

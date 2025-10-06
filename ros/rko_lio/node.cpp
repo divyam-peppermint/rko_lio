@@ -85,6 +85,8 @@ Node::Node(const std::string& node_name, const rclcpp::NodeOptions& options) {
     map_publish_thead = std::jthread([this]() { publish_map_loop(); });
   }
 
+  reset_odom_srv_ = node->create_service<std_srvs::srv::Empty>(
+      "rko_lio/reset_odom", std::bind(&Node::onReset, this, std::placeholders::_1, std::placeholders::_2));
   // lio params
   core::LIO::Config lio_config{};
   lio_config.deskew = node->declare_parameter<bool>("deskew", lio_config.deskew);
@@ -125,6 +127,23 @@ Node::Node(const std::string& node_name, const rclcpp::NodeOptions& options) {
   registration_thread = std::jthread([this]() { registration_loop(); });
 
   RCLCPP_INFO(node->get_logger(), "RKO LIO Node is up!");
+}
+
+void Node::onReset(
+  const std::shared_ptr<std_srvs::srv::Empty::Request> request,
+  std::shared_ptr<std_srvs::srv::Empty::Response> response)
+{
+  RCLCPP_WARN(node->get_logger(), "resetting RKO LIO state!");
+  {
+    std::lock_guard lock(local_map_mutex);
+    lio->reset();
+  }
+  {
+    std::lock_guard lock(buffer_mutex);
+    imu_buffer = {};
+    lidar_buffer = {};
+    atomic_can_process = false;
+  }
 }
 
 void Node::parse_cli_extrinsics() {

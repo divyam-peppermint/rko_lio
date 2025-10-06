@@ -40,6 +40,7 @@
 #include <rclcpp/node_options.hpp>
 #include <sensor_msgs/msg/imu.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
+#include <std_srvs/srv/empty.hpp>
 #include <tf2_ros/buffer.h>
 #include <tf2_ros/transform_broadcaster.h>
 #include <tf2_ros/transform_listener.h>
@@ -79,6 +80,8 @@ public:
   rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr map_publisher;
   rclcpp::Publisher<geometry_msgs::msg::AccelStamped>::SharedPtr lidar_accel_publisher;
 
+  rclcpp::Service<std_srvs::srv::Empty>::SharedPtr reset_odom_srv_; // to reset the LIO state and map, for a new run
+
   // multithreading
   std::jthread map_publish_thead;
   core::Secondsd publish_map_after = std::chrono::seconds(1);
@@ -104,7 +107,8 @@ public:
   void publish_odometry(const core::State& state, const core::Secondsd& stamp) const;
   void publish_lidar_accel(const Eigen::Vector3d& acceleration, const core::Secondsd& stamp) const;
   void publish_map_loop();
-
+  void onReset(const std::shared_ptr<std_srvs::srv::Empty::Request>, std::shared_ptr<std_srvs::srv::Empty::Response>);
+  
   ~Node();
   Node(const Node&) = delete;
   Node(Node&&) = delete;

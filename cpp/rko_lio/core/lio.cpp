@@ -541,4 +541,19 @@ void LIO::dump_results_to_disk(const std::filesystem::path& results_dir, const s
     std::cerr << "WARNING: Cannot write files to disk, encountered filesystem error: " << ex.what() << "\n";
   }
 }
+
+void LIO::reset() {
+  map.Clear();
+  lidar_state = State();
+  interval_stats.reset();
+  body_acceleration_covariance = Eigen::Matrix3d::Identity();
+  mean_body_acceleration = Eigen::Vector3d::Zero();
+  _imu_local_rotation = Sophus::SO3d();
+  _imu_local_rotation_time = Secondsd(0);
+  _last_real_imu_time = Secondsd(0);
+  _last_real_base_imu_ang_vel = Eigen::Vector3d::Zero();
+  imu_bias = ImuBias();
+  _initialized = false;
+  _poses_with_timestamps.clear();
+}
 } // namespace rko_lio::core
